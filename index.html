@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Background Remover — No Upload, No Sign-Up | bg.kodez.dev</title>
+<meta name="description" content="Remove image backgrounds free in your browser. No upload, no sign-up, no watermark. Transparent PNG, passport photos, Telegram stickers and product photos.">
+<link rel="canonical" href="https://bg.kodez.dev/">
+<meta property="og:title" content="Free AI Background Remover — bg.kodez.dev">
+<meta property="og:description" content="Remove backgrounds in your browser. Your photos never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bg.kodez.dev/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2322c7a9'/><text x='50' y='66' font-size='44' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2304231d'>bg</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"bg.kodez.dev Background Remover","url":"https://bg.kodez.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<!-- Monetag: paste In-Page Push / Vignette code here after verifying bg.kodez.dev. Note: MultiTag also includes popunder. -->
+</head>
+<body data-mode="normal">
+<header><div class="wrap nav">
+  <a class="logo" href="/">bg<span>.</span>kodez<span>.</span>dev</a>
+  <nav>
+    <a href="/">Background Remover</a>
+    <a href="/passport-photo-background-remover/">Passport Photo</a>
+    <a href="/telegram-sticker-maker/">Sticker Maker</a>
+    <a href="/product-photo-background-remover/">Product Photos</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Remove backgrounds <em>free</em>, right in your browser</h1>
+    <p>Your photo is processed on your own device — it is never uploaded to a server. No sign-up, no watermark, no limits.</p>
+    <div class="badges">
+      <span class="badge">🔒 100% private — no upload</span>
+      <span class="badge">✨ HD transparent PNG</span>
+      <span class="badge">🆓 Free, no sign-up</span>
+    </div>
+  </div>
+
+  <div class="tool">
+    <div class="drop" id="drop">
+      <h2>Drop your image here</h2>
+      <p>or paste from clipboard (Ctrl+V). JPG, PNG or WebP, up to 25 MB.</p>
+      <button class="btn" id="browseBtn" type="button">Choose image</button>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <div class="note">First use downloads the AI model (~50 MB) once, then it is cached. Wi-Fi recommended the first time.</div>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <div>
+        <div class="stage" id="stage">
+          <canvas id="resultCanvas"></canvas>
+          <img class="before" id="beforeImg" alt="Original image">
+        </div>
+        <div class="sliderRow"><span>Before</span><input type="range" id="compare" min="0" max="100" value="0"><span>After</span></div>
+        <div class="progressWrap" id="progressWrap"><div class="bar"><i id="barFill"></i></div></div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="panel">
+        <h3>Background</h3>
+        <div class="field">
+          <div class="swatches">
+            <button class="swatch transparent" data-bg="transparent" title="Transparent" type="button"></button>
+            <button class="swatch white" data-bg="white" title="White" type="button"></button>
+            <button class="swatch blue" data-bg="blue" title="Blue" type="button"></button>
+            <button class="swatch black" data-bg="black" title="Black" type="button"></button>
+            <input type="color" id="customColor" value="#22c7a9" title="Custom colour">
+          </div>
+        </div>
+        <div class="field">
+          <label for="formatSel">Download format</label>
+          <select id="formatSel">
+            <option value="png">PNG (best quality)</option>
+            <option value="webp">WebP (smaller file)</option>
+            <option value="jpg">JPG (solid background only)</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn" id="downloadBtn" type="button" disabled>Download</button>
+          <button class="btn secondary" id="resetBtn" type="button">New image</button>
+        </div>
+        <p class="note">Tip: drag the Before/After slider to compare. For passport photos and Telegram stickers, use the dedicated tools above.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-slot" data-monetag-slot="below-tool"><!-- Monetag vignette / in-page push placement --></div>
+
+  <div class="grid">
+    <div class="card"><h3>🔒 Private by design</h3><p>The AI model runs in your browser. Your images never leave your phone or computer, so there is nothing for anyone to leak.</p></div>
+    <div class="card"><h3>⚡ Fast after first load</h3><p>The model downloads once and is cached. After that, most photos are processed in a few seconds, even offline-capable.</p></div>
+    <div class="card"><h3>🎯 Clean edges</h3><p>ISNet segmentation keeps hair, fur and product edges sharp, with full-resolution transparent PNG output.</p></div>
+  </div>
+
+  <section class="content">
+    <h2>How it works</h2>
+    <ol>
+      <li>Choose or drop a photo.</li>
+      <li>The AI removes the background on your device.</li>
+      <li>Pick transparent, white, blue, black or any colour.</li>
+      <li>Download your image — free, with no watermark.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. There is no sign-up and no watermark. The site is supported by ads.</p></details>
+    <details><summary>Are my photos uploaded?</summary><p>No. Processing happens entirely in your browser using an on-device AI model. Your photos never reach our servers.</p></details>
+    <details><summary>Why did the first photo take longer?</summary><p>The AI model (~50 MB) downloads on first use and is then cached by your browser, so later photos start instantly.</p></details>
+    <details><summary>Can I make passport photos and stickers?</summary><p>Yes — try the <a href="/passport-photo-background-remover/">passport photo tool</a> and the <a href="/telegram-sticker-maker/">Telegram sticker maker</a>.</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 bg.kodez.dev — a KODEZ tool. Background removal powered by the open-source <a href="https://github.com/imgly/background-removal-js" rel="noopener">@imgly/background-removal</a> (AGPL).</span>
+  <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+</div></footer>
+<script src="/app.js"></script>
+</body>
+</html>
