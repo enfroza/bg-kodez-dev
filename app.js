@@ -29,7 +29,23 @@ compare?.addEventListener("input", () => {
   beforeImg.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
 });
 
-$("browseBtn").addEventListener("click", () => fileInput.click());
+$("browseBtn").addEventListener("click", (ev) => { ev.stopPropagation(); fileInput.click(); });
+// Tap anywhere on the drop zone (mobile-friendly), plus a camera option on touch devices.
+drop.addEventListener("click", () => fileInput.click());
+if (window.matchMedia("(pointer: coarse)").matches) {
+  const camBtn = document.createElement("button");
+  camBtn.className = "btn secondary cameraBtn";
+  camBtn.type = "button";
+  camBtn.textContent = "📷 Take photo";
+  const camInput = document.createElement("input");
+  camInput.type = "file";
+  camInput.accept = "image/*";
+  camInput.setAttribute("capture", "environment");
+  camInput.hidden = true;
+  camBtn.addEventListener("click", (ev) => { ev.stopPropagation(); camInput.click(); });
+  camInput.addEventListener("change", () => camInput.files[0] && handleFile(camInput.files[0]));
+  $("browseBtn").after(camBtn, camInput);
+}
 fileInput.addEventListener("change", () => fileInput.files[0] && handleFile(fileInput.files[0]));
 ["dragenter", "dragover"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("drag"); }));
 ["dragleave", "drop"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove("drag"); }));
